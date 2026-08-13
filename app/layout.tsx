@@ -1,6 +1,11 @@
 import type { Metadata } from "next";
 import { Noto_Sans_KR, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
+import ScrollMotion from "./components/ScrollMotion";
+
+// Mark the page motion-ready before paint so reveal targets hide without a
+// flash of visible content. Skipped when JS is off → content stays visible.
+const MOTION_INIT = `try{document.documentElement.setAttribute('data-motion','1')}catch(e){}`;
 
 const noto = Noto_Sans_KR({
   variable: "--font-noto",
@@ -34,7 +39,13 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="ko" className={`${noto.variable} ${mono.variable} h-full`}>
-      <body className="min-h-full flex flex-col">{children}</body>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: MOTION_INIT }} />
+      </head>
+      <body className="min-h-full flex flex-col">
+        {children}
+        <ScrollMotion />
+      </body>
     </html>
   );
 }
