@@ -29,24 +29,24 @@ function Hero() {
       <div className="glow-orb" aria-hidden />
       <div className="container-x relative pt-20 pb-24 md:pt-28 md:pb-32">
         <div className="mx-auto max-w-3xl text-center">
-          <span className="chip anim mx-auto mb-7">
+          <span className="chip rise mx-auto mb-7">
             <span className="h-1.5 w-1.5 rounded-full bg-go" /> 오프라인 원데이 실전 · 소수정예
           </span>
-          <h1 className="anim text-4xl font-black leading-[1.12] tracking-tight sm:text-5xl md:text-6xl">
+          <h1 className="rise text-4xl font-black leading-[1.12] tracking-tight sm:text-5xl md:text-6xl" style={{ ["--d" as string]: "80ms" }}>
             시작하고,{" "}
             <span className="relative whitespace-nowrap text-go">
               고도화한다
               <span className="caret ml-1 font-mono text-go">_</span>
             </span>
           </h1>
-          <p className="anim mx-auto mt-6 max-w-xl text-base leading-relaxed text-text-muted sm:text-lg">
+          <p className="rise mx-auto mt-6 max-w-xl text-base leading-relaxed text-text-muted sm:text-lg" style={{ ["--d" as string]: "160ms" }}>
             이것저것 다 배우다 아무것도 못 만드는 강의는 그만.
             <br className="hidden sm:block" />
             <b className="text-text">클로드코드 하나</b>를 스타트반에서{" "}
             <b className="text-text">첫 배포</b>까지, 고도화반에서{" "}
             <b className="text-text">자동화 시스템</b>까지. 오늘 만들고, 오늘 배포합니다.
           </p>
-          <div className="anim mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
+          <div className="rise mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row" style={{ ["--d" as string]: "240ms" }}>
             <Link href="/apply?course=start" className="btn btn-primary w-full sm:w-auto">
               🟢 스타트반 신청하기
             </Link>
@@ -54,7 +54,7 @@ function Hero() {
               🔵 고도화반 신청하기
             </Link>
           </div>
-          <p className="anim mono mt-5 text-xs text-text-dim">
+          <p className="rise mono mt-5 text-xs text-text-dim" style={{ ["--d" as string]: "320ms" }}>
             $ claude &nbsp;→&nbsp; build &nbsp;→&nbsp; deploy &nbsp;→&nbsp; 🚀 오늘 안에
           </p>
         </div>
@@ -64,8 +64,8 @@ function Hero() {
             { k: "원데이", v: "하루 안에 배포" },
             { k: "1 : 6", v: "밀착 멘토링" },
             { k: "2단계", v: "스타트 → 고도화" },
-          ].map((s) => (
-            <div key={s.k} className="anim bg-surface px-4 py-6 text-center">
+          ].map((s, i) => (
+            <div key={s.k} className="rise bg-surface px-4 py-6 text-center" style={{ ["--d" as string]: `${400 + i * 70}ms` }}>
               <div className="text-2xl font-black text-text sm:text-3xl">{s.k}</div>
               <div className="mt-1 text-xs text-text-muted sm:text-sm">{s.v}</div>
             </div>
