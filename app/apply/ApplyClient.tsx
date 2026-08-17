@@ -105,14 +105,11 @@ export default function ApplyClient() {
                     type="button"
                     key={id}
                     onClick={() => pickCourse(id)}
-                    className={`card p-5 text-left transition-all ${
-                      active
-                        ? isStart
-                          ? "border-go glow-go"
-                          : "border-pro"
-                        : "hover:border-border"
-                    }`}
+                    className={`card pick p-5 text-left ${active ? (isStart ? "pick-active-go" : "pick-active-pro") : ""}`}
                   >
+                    {active && (
+                      <span className={`pick-badge ${isStart ? "" : "pick-badge-pro"}`}>✓</span>
+                    )}
                     <div className={`mono text-xs font-semibold ${isStart ? "text-go" : "text-pro"}`}>
                       {cc.badge}
                     </div>
@@ -139,20 +136,20 @@ export default function ApplyClient() {
                 {courseSessions.map((s) => {
                   const active = selected === s.id;
                   const low = s.remaining > 0 && s.remaining <= 3;
+                  const isStart = course === "start";
                   return (
                     <button
                       type="button"
                       key={s.id}
                       disabled={s.soldOut}
                       onClick={() => { setSelected(s.id); setError(""); }}
-                      className={`card flex items-center justify-between p-4 text-left transition-all ${
-                        s.soldOut
-                          ? "cursor-not-allowed opacity-45"
-                          : active
-                            ? "border-go glow-go"
-                            : "hover:border-border"
+                      className={`card pick flex items-center justify-between p-4 text-left ${
+                        s.soldOut ? "" : active ? (isStart ? "pick-active-go" : "pick-active-pro") : ""
                       }`}
                     >
+                      {active && !s.soldOut && (
+                        <span className={`pick-badge ${isStart ? "" : "pick-badge-pro"}`}>✓</span>
+                      )}
                       <div>
                         <div className="font-semibold">{s.label}</div>
                         <div className="mt-0.5 text-xs text-text-muted">정원 {s.capacity}명</div>
@@ -205,7 +202,7 @@ export default function ApplyClient() {
                   required
                 />
               </Field>
-              <Field label={course === "pro" ? "사전 진단 — 어떤 문제를 자동화하고 싶나요?" : "사전 질문 (선택) — 무엇을 만들고 싶나요?"}>
+              <Field label={course === "pro" ? "사전진단 — 어떤 문제를 AI 바이브코딩 or 클로드코드로 해결하고 싶나요?" : "사전 질문 (선택) — 무엇을 만들고 싶나요?"}>
                 <textarea
                   className="input min-h-24 resize-y"
                   value={form.note}

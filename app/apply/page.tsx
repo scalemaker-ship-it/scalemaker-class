@@ -4,7 +4,7 @@ import Footer from "../components/Footer";
 import ApplyClient from "./ApplyClient";
 
 export const metadata = {
-  title: "신청하기 — CODE:GO",
+  title: "신청하기 — 스케일메이커 SCALEMAKER",
   description: "클로드코드 스타트반·고도화반 회차를 선택하고 신청하세요.",
 };
 

@@ -1,6 +1,9 @@
 import Link from "next/link";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
+import LiveSeats from "./components/LiveSeats";
+import AnimatedHeadlineWord from "./components/AnimatedHeadlineWord";
+import TestimonialSlider from "./components/TestimonialSlider";
 import { COURSE_LIST, formatKRW, type Course } from "@/lib/courses";
 
 export default function Home() {
@@ -9,13 +12,11 @@ export default function Home() {
       <Header />
       <main>
         <Hero />
-        <Why />
-        <Roadmap />
-        <Courses />
+        <CourseIntro />
+        <MidCta />
         <Stories />
-        <Instructor />
         <Faq />
-        <FinalCta />
+        <BottomCta />
       </main>
       <Footer />
     </>
@@ -25,9 +26,9 @@ export default function Home() {
 /* ─────────────────────────── Hero ─────────────────────────── */
 function Hero() {
   return (
-    <section className="grain relative overflow-hidden">
+    <section className="band-dark grain relative overflow-hidden">
       <div className="glow-orb" aria-hidden />
-      <div className="container-x relative pt-20 pb-24 md:pt-28 md:pb-32">
+      <div className="container-x relative pt-20 pb-16 md:pt-28 md:pb-20">
         <div className="mx-auto max-w-3xl text-center">
           <span className="chip rise mx-auto mb-7">
             <span className="h-1.5 w-1.5 rounded-full bg-go" /> 오프라인 원데이 실전 · 소수정예
@@ -35,166 +36,45 @@ function Hero() {
           <h1 className="rise text-4xl font-black leading-[1.12] tracking-tight sm:text-5xl md:text-6xl" style={{ ["--d" as string]: "80ms" }}>
             시작하고,{" "}
             <span className="relative whitespace-nowrap text-go">
-              고도화한다
+              <AnimatedHeadlineWord />
               <span className="caret ml-1 font-mono text-go">_</span>
             </span>
           </h1>
           <p className="rise mx-auto mt-6 max-w-xl text-base leading-relaxed text-text-muted sm:text-lg" style={{ ["--d" as string]: "160ms" }}>
-            이것저것 다 배우다 아무것도 못 만드는 강의는 그만.
-            <br className="hidden sm:block" />
-            <b className="text-text">클로드코드 하나</b>를 스타트반에서{" "}
-            <b className="text-text">첫 배포</b>까지, 고도화반에서{" "}
-            <b className="text-text">자동화 시스템</b>까지. 오늘 만들고, 오늘 배포합니다.
+            클로드코드 하나를 스타트반에서 <b className="text-text">첫 배포</b>까지,
+            <br />
+            고도화반에서 <b className="text-text">자동화 시스템</b>까지. 오늘 만들고, 오늘 배포합니다.
           </p>
           <div className="rise mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row" style={{ ["--d" as string]: "240ms" }}>
-            <Link href="/apply?course=start" className="btn btn-primary w-full sm:w-auto">
-              🟢 스타트반 신청하기
+            <Link href="/apply" className="btn btn-primary w-full sm:w-auto">
+              잔여석 확인하고 선착순 신청하기
             </Link>
-            <Link href="/apply?course=pro" className="btn btn-ghost w-full sm:w-auto">
-              🔵 고도화반 신청하기
-            </Link>
+            <a href="#courses" className="btn btn-ghost w-full sm:w-auto">
+              강의 살펴보기
+            </a>
           </div>
-          <p className="rise mono mt-5 text-xs text-text-dim" style={{ ["--d" as string]: "320ms" }}>
-            $ claude &nbsp;→&nbsp; build &nbsp;→&nbsp; deploy &nbsp;→&nbsp; 🚀 오늘 안에
+          <div className="rise mt-6" style={{ ["--d" as string]: "300ms" }}>
+            <LiveSeats />
+          </div>
+          <p className="rise mono mt-5 text-xs text-text-dim" style={{ ["--d" as string]: "340ms" }}>
+            클로드코드 설치 · AI 바이브코딩 · 홈페이지 제작 · 마케팅 자동화 워크플로우
           </p>
         </div>
-
-        <div className="mx-auto mt-16 grid max-w-3xl grid-cols-3 gap-px overflow-hidden rounded-2xl border border-border bg-border">
-          {[
-            { k: "원데이", v: "하루 안에 배포" },
-            { k: "1 : 6", v: "밀착 멘토링" },
-            { k: "2단계", v: "스타트 → 고도화" },
-          ].map((s, i) => (
-            <div key={s.k} className="rise bg-surface px-4 py-6 text-center" style={{ ["--d" as string]: `${400 + i * 70}ms` }}>
-              <div className="text-2xl font-black text-text sm:text-3xl">{s.k}</div>
-              <div className="mt-1 text-xs text-text-muted sm:text-sm">{s.v}</div>
-            </div>
-          ))}
-        </div>
       </div>
     </section>
   );
 }
 
-/* ─────────────────────────── Why ─────────────────────────── */
-function Why() {
-  const items = [
-    {
-      icon: "🎯",
-      title: "딱 하나를, 끝까지",
-      desc: "이 도구 저 도구 맛보기 말고 클로드코드 하나를 스타트→고도화 2단계로 완성합니다. 배우고 끝이 아니라, 계속 성장하는 경로를 드립니다.",
-    },
-    {
-      icon: "🚀",
-      title: "오늘 만들고, 오늘 배포",
-      desc: "이론만 듣고 집에 가지 않습니다. 원데이 안에 내 손으로 실제 작동하는 결과물을 공개 URL로 배포하고 돌아갑니다.",
-    },
-    {
-      icon: "🛠️",
-      title: "실전가가 직접 전수",
-      desc: "유튜브·자동화 파이프라인을 실제로 굴리는 운영자가, 현장에서 쓰는 워크플로우를 그대로 알려줍니다. 교과서가 아닌 실전.",
-    },
-  ];
+/* ─────────────────────────── Course Intro ─────────────────────────── */
+function CourseIntro() {
   return (
-    <section className="border-t border-border-soft bg-bg-soft">
+    <section id="courses" className="border-t border-border-soft">
       <div className="container-x py-20 md:py-24">
-        <SectionHead eyebrow="WHY CODE:GO" title="왜 다른가" />
-        <div className="mt-12 grid gap-5 md:grid-cols-3">
-          {items.map((it) => (
-            <div key={it.title} className="card lift anim p-7">
-              <div className="text-3xl">{it.icon}</div>
-              <h3 className="mt-5 text-lg font-bold">{it.title}</h3>
-              <p className="mt-3 text-sm leading-relaxed text-text-muted">{it.desc}</p>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-/* ─────────────────────────── Roadmap ─────────────────────────── */
-function Roadmap() {
-  return (
-    <section id="roadmap" className="border-t border-border-soft">
-      <div className="container-x py-20 md:py-24">
-        <SectionHead eyebrow="ROADMAP" title="한 번에 끝내지 않습니다. 계단으로 올라갑니다." />
-        <div className="mt-12 grid items-stretch gap-4 md:grid-cols-[1fr_auto_1fr]">
-          <RoadStep
-            accent="start"
-            badge="STEP 1"
-            name="스타트반"
-            headline="만들 줄 아는 사람이 된다"
-            points={["클로드코드 설치·환경", "대화로 만드는 감각", "첫 웹사이트 배포"]}
-          />
-          <div className="anim hidden items-center justify-center md:flex">
-            <div className="mono text-2xl text-text-dim">→</div>
-          </div>
-          <RoadStep
-            accent="pro"
-            badge="STEP 2"
-            name="고도화반"
-            headline="시스템으로 자동화하는 사람이 된다"
-            points={["스킬·에이전트·MCP", "API·DB·크론 연동", "GitHub Actions 자동화"]}
-          />
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function RoadStep({
-  accent,
-  badge,
-  name,
-  headline,
-  points,
-}: {
-  accent: "start" | "pro";
-  badge: string;
-  name: string;
-  headline: string;
-  points: string[];
-}) {
-  const color = accent === "start" ? "text-go" : "text-pro";
-  const dot = accent === "start" ? "bg-go" : "bg-pro";
-  return (
-    <div className="card lift anim p-7">
-      <span className={`mono text-xs font-semibold ${color}`}>{badge}</span>
-      <h3 className="mt-2 text-xl font-black">{name}</h3>
-      <p className="mt-1 text-sm text-text-muted">{headline}</p>
-      <ul className="mt-5 space-y-2.5">
-        {points.map((p) => (
-          <li key={p} className="flex items-center gap-2.5 text-sm text-text">
-            <span className={`h-1.5 w-1.5 rounded-full ${dot}`} />
-            {p}
-          </li>
-        ))}
-      </ul>
-    </div>
-  );
-}
-
-/* ─────────────────────────── Courses ─────────────────────────── */
-function Courses() {
-  return (
-    <section id="courses" className="border-t border-border-soft bg-bg-soft">
-      <div className="container-x py-20 md:py-24">
-        <SectionHead eyebrow="COURSES" title="두 개의 강의, 하나의 여정" />
-        <div className="mt-12 grid gap-6 lg:grid-cols-2">
+        <SectionHead eyebrow="COURSES" title="80명의 수강생이 클로드코드로 아이디어를 실현했습니다" />
+        <div className="mt-12 grid gap-6 md:grid-cols-2">
           {COURSE_LIST.map((c) => (
             <CourseCard key={c.id} course={c} />
           ))}
-        </div>
-        <div className="anim mx-auto mt-8 flex max-w-2xl flex-col items-center justify-between gap-4 rounded-2xl border border-go/30 bg-surface px-6 py-5 sm:flex-row">
-          <div>
-            <div className="font-bold">두 강의 묶음 패키지</div>
-            <div className="text-sm text-text-muted">스타트반 + 고도화반을 함께 · 9만원 할인</div>
-          </div>
-          <div className="text-right">
-            <span className="mr-2 text-sm text-text-dim line-through">780,000원</span>
-            <span className="text-xl font-black text-go">690,000원</span>
-          </div>
         </div>
       </div>
     </section>
@@ -205,6 +85,9 @@ function CourseCard({ course: c }: { course: Course }) {
   const isStart = c.accent === "start";
   const accentText = isStart ? "text-go" : "text-pro";
   const accentBorder = isStart ? "hover:border-go/50" : "hover:border-pro/50";
+  const keywordLine = isStart
+    ? "클로드코드 설치 · AI 바이브코딩 · 홈페이지 제작 실습"
+    : "마케팅 자동화 워크플로우 · GitHub Actions 자동화 실습";
   return (
     <div className={`card anim lift flex flex-col p-7 ${accentBorder}`}>
       <div className="flex items-center justify-between">
@@ -214,32 +97,10 @@ function CourseCard({ course: c }: { course: Course }) {
       <h3 className="mt-4 text-2xl font-black">{c.name}</h3>
       <p className={`mt-1 font-semibold ${accentText}`}>“{c.tagline}”</p>
       <p className="mt-4 text-sm leading-relaxed text-text-muted">{c.promise}</p>
+      <p className="mono mt-2 text-xs text-text-dim">{keywordLine}</p>
 
-      <dl className="mt-6 grid grid-cols-2 gap-3 text-sm">
-        <Meta label="대상" value={c.audience} span />
-        <Meta label="일정" value={c.when} span />
-        <Meta label="정원" value={`${c.capacity}명`} />
-        <Meta label="시간" value={c.duration} />
-      </dl>
-
-      <div className="mt-6 border-t border-border-soft pt-5">
-        <div className="text-xs font-semibold tracking-wider text-text-dim">커리큘럼</div>
-        <ol className="mt-3 space-y-2.5">
-          {c.curriculum.map((s) => (
-            <li key={s.step} className="flex gap-3">
-              <span className={`mono text-xs font-semibold ${accentText} pt-0.5`}>{s.step}</span>
-              <div>
-                <div className="text-sm font-semibold">{s.title}</div>
-                <div className="text-xs text-text-muted">{s.desc}</div>
-              </div>
-            </li>
-          ))}
-        </ol>
-      </div>
-
-      <div className="mt-6 rounded-xl border border-border-soft bg-surface-2 px-4 py-3 text-sm">
-        <span className="text-text-dim">🎁 가져가는 것 · </span>
-        <span className="text-text">{c.outcome}</span>
+      <div className="mono mt-5 text-xs text-text-dim">
+        정원 {c.capacity}명 · {c.when} · {c.duration}
       </div>
 
       <div className="mt-auto flex items-end justify-between pt-7">
@@ -256,23 +117,35 @@ function CourseCard({ course: c }: { course: Course }) {
             <div className="text-2xl font-black">{formatKRW(c.price)}</div>
           )}
         </div>
-        <Link
-          href={`/apply?course=${c.id}`}
-          className={isStart ? "btn btn-primary" : "btn btn-ghost"}
-        >
-          신청하기
-        </Link>
+        <div className="flex gap-2">
+          <Link href={`/courses/${c.id}`} className="btn btn-ghost">
+            커리큘럼 보기
+          </Link>
+          <Link href={`/apply?course=${c.id}`} className="btn btn-primary">
+            신청하기
+          </Link>
+        </div>
       </div>
     </div>
   );
 }
 
-function Meta({ label, value, span }: { label: string; value: string; span?: boolean }) {
+/* ─────────────────────────── Mid CTA ─────────────────────────── */
+function MidCta() {
   return (
-    <div className={span ? "col-span-2" : ""}>
-      <dt className="text-xs text-text-dim">{label}</dt>
-      <dd className="mt-0.5 text-text">{value}</dd>
-    </div>
+    <section className="band-dark border-t border-border-soft">
+      <div className="container-x flex flex-col items-center gap-6 py-16 text-center md:py-20">
+        <h2 className="anim text-2xl font-black tracking-tight sm:text-3xl">
+          자리는 <span className="text-go">소수정예</span>로 한정됩니다
+        </h2>
+        <div className="anim">
+          <LiveSeats />
+        </div>
+        <Link href="/apply" className="anim btn btn-primary">
+          지금 신청하기
+        </Link>
+      </div>
+    </section>
   );
 }
 
@@ -297,77 +170,31 @@ function Stories() {
       after: "스타트반에서 감을 잡고 고도화반까지 오니, 팀 내부 도구를 제가 직접 만들어 운영합니다.",
       tag: "스타트 → 고도화",
     },
+    {
+      name: "하나 · 디자이너",
+      before: "피그마 목업은 잘 만드는데, 실제로 동작하는 페이지로 옮기려면 항상 개발자를 기다려야 했어요.",
+      after: "스타트반에서 배운 대로 제 목업을 직접 웹사이트로 만들어 배포했어요. 시안 승인 속도가 훨씬 빨라졌습니다.",
+      tag: "스타트반",
+    },
+    {
+      name: "민 · 프리랜서",
+      before: "클로드코드 이름만 들어봤지 실제 업무에 어떻게 붙여야 할지 감이 없었어요.",
+      after: "고도화반에서 배운 연동으로 클라이언트 리포트 자동화를 만들었어요. 반나절 걸리던 작업이 자동으로 돌아갑니다.",
+      tag: "고도화반",
+    },
+    {
+      name: "소이 · 스타트업 PM",
+      before: "매번 개발팀에 작은 내부 도구 하나 만들어달라고 부탁하기가 눈치 보였어요.",
+      after: "스타트반 → 고도화반을 거치며 이제 내부 대시보드 정도는 제가 직접 만들어서 운영합니다.",
+      tag: "스타트 → 고도화",
+    },
   ];
   return (
-    <section id="stories" className="border-t border-border-soft">
+    <section id="stories" className="border-t border-border-soft bg-bg-soft">
       <div className="container-x py-20 md:py-24">
         <SectionHead eyebrow="STORIES" title="BEFORE → AFTER" />
-        <div className="mt-12 grid gap-5 md:grid-cols-3">
-          {stories.map((s) => (
-            <figure key={s.name} className="card lift anim flex flex-col p-6">
-              <span className="chip self-start">{s.tag}</span>
-              <blockquote className="mt-5 space-y-3 text-sm leading-relaxed">
-                <p className="text-text-muted">
-                  <span className="mono mr-1.5 text-danger">before</span>
-                  {s.before}
-                </p>
-                <p className="text-text">
-                  <span className="mono mr-1.5 text-go">after</span>
-                  {s.after}
-                </p>
-              </blockquote>
-              <figcaption className="mt-6 border-t border-border-soft pt-4 text-sm font-semibold text-text-muted">
-                {s.name}
-              </figcaption>
-            </figure>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-/* ─────────────────────────── Instructor ─────────────────────────── */
-function Instructor() {
-  return (
-    <section className="border-t border-border-soft bg-bg-soft">
-      <div className="container-x py-20 md:py-24">
-        <div className="grid items-center gap-10 md:grid-cols-[1.2fr_1fr]">
-          <div>
-            <SectionHead eyebrow="WHO TEACHES" title="교과서가 아니라, 실제로 굴리는 사람" left />
-            <p className="anim mt-6 text-base leading-relaxed text-text-muted">
-              유튜브 콘텐츠 제작, 다중 플랫폼 업로드, 블로그·스레드 자동 게시까지 —
-              클로드코드로 <b className="text-text">실제 매일 돌아가는 자동화</b>를 직접 운영합니다.
-              강의에서 보여주는 워크플로우는 예시가 아니라, 지금 현장에서 쓰는 그대로입니다.
-            </p>
-            <ul className="anim mt-6 space-y-2.5 text-sm">
-              {[
-                "여러 채널·플랫폼 콘텐츠 파이프라인 실운영",
-                "스킬·서브에이전트·MCP·GitHub Actions 실전 구성",
-                "‘만드는 법’이 아니라 ‘계속 굴러가게 만드는 법’을 전수",
-              ].map((p) => (
-                <li key={p} className="flex items-center gap-2.5 text-text">
-                  <span className="text-go">✓</span>
-                  {p}
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div className="card anim lift p-8">
-            <div className="mono text-xs text-text-dim"># now running</div>
-            <div className="mt-4 space-y-3">
-              {[
-                ["콘텐츠 자동 제작", "매일"],
-                ["다중 플랫폼 업로드", "자동"],
-                ["블로그·스레드 게시", "스케줄"],
-              ].map(([k, v]) => (
-                <div key={k} className="flex items-center justify-between border-b border-border-soft pb-3 text-sm last:border-0">
-                  <span className="text-text-muted">{k}</span>
-                  <span className="mono text-go">{v}</span>
-                </div>
-              ))}
-            </div>
-          </div>
+        <div className="anim mt-12">
+          <TestimonialSlider stories={stories} />
         </div>
       </div>
     </section>
@@ -418,12 +245,12 @@ function Faq() {
   );
 }
 
-/* ─────────────────────────── Final CTA ─────────────────────────── */
-function FinalCta() {
+/* ─────────────────────────── Bottom CTA ─────────────────────────── */
+function BottomCta() {
   return (
-    <section className="border-t border-border-soft">
+    <section className="band-dark border-t border-border-soft">
       <div className="container-x py-20 md:py-28">
-        <div className="anim anim-scale grain relative overflow-hidden rounded-3xl border border-border bg-surface px-8 py-16 text-center">
+        <div className="anim anim-scale grain relative overflow-hidden rounded border border-border px-8 py-16 text-center">
           <h2 className="text-3xl font-black tracking-tight sm:text-4xl">
             오늘 시작하고, <span className="text-go">고도화</span>하세요
           </h2>

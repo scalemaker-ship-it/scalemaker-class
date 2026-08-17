@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Logo from "./Logo";
 
 export default function Footer() {
   return (
@@ -6,13 +7,13 @@ export default function Footer() {
       <div className="container-x py-12">
         <div className="flex flex-col gap-8 md:flex-row md:items-start md:justify-between">
           <div className="max-w-sm">
-            <div className="flex items-center gap-2 font-black tracking-tight text-lg">
-              <span className="mono text-go">CODE</span>
-              <span className="text-text-dim">:</span>
-              <span className="mono">GO</span>
+            <div className="flex items-center gap-2.5 font-black tracking-tight text-lg">
+              <Logo className="h-8 w-8" />
+              <span className="mono text-go">SCALE</span>
+              <span className="mono">MAKER</span>
             </div>
             <p className="mt-3 text-sm text-text-muted leading-relaxed">
-              시작하고, 고도화한다. 클로드코드 하나를 첫 배포부터 자동화 시스템까지 끝까지 가는 오프라인 원데이 실전 강의.
+              AI 바이브코딩으로 배우는 클로드코드 강의. 클로드코드 설치부터 홈페이지 제작, 마케팅 자동화 워크플로우까지 끝까지 가는 소수정예 AI 오프라인 강의.
             </p>
           </div>
           <div className="flex gap-14 text-sm">
@@ -30,7 +31,7 @@ export default function Footer() {
           </div>
         </div>
         <div className="mt-10 flex flex-col gap-2 border-t border-border-soft pt-6 text-xs text-text-dim md:flex-row md:items-center md:justify-between">
-          <span>© 2026 CODE:GO. All rights reserved.</span>
+          <span>스케일메이커(SCALEMAKER) · 대표 : 김이슬 · © 2026 All rights reserved.</span>
           <span className="mono">made with Claude Code</span>
         </div>
       </div>

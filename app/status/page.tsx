@@ -3,7 +3,7 @@ import Footer from "../components/Footer";
 import StatusClient from "./StatusClient";
 
 export const metadata = {
-  title: "신청 조회 — CODE:GO",
+  title: "신청 조회 — 스케일메이커 SCALEMAKER",
   description: "접수번호로 신청 상태를 확인하세요.",
 };
 
